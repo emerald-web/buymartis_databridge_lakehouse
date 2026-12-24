@@ -4,6 +4,68 @@
 
 > *Provenance note: figures in this README are measured on a controlled evaluation dataset constructed for this platform, modeled on BuyMartis retail operations.*
 
+## Architecture at a Glance
+
+```mermaid
+flowchart TB
+    subgraph SRC["Sources"]
+        CSV["Business CSVs<br/>(POS · CRM · Inventory · Payments · Stores)"]
+        POL["10 Policy & Business Docs<br/>(Markdown)"]
+        PDF["50 Supplier Invoice PDFs<br/>+ ground truth"]
+        MSG["300 Customer Feedback Messages<br/>+ ground truth"]
+    end
+
+    subgraph MED["Medallion Lakehouse — databridge_catalog"]
+        BRZ["Bronze — raw, immutable"]
+        SLV["Silver — cleansed, typed, validated"]
+        GLD["Gold — conformed dims + business facts<br/>Sales · Procurement · Feedback · Forecast"]
+        VW["vw_sales_analytics (74-col, 3-arm)<br/>vw_demand_serving"]
+        SLV --> GLD --> VW
+    end
+
+    subgraph AI["AI Engineering Layer — evaluated, version-pinned, MLflow-traced"]
+        RAG["RAG Assistant<br/>chunks → Vector Search (bge-large) → llama-3.3-70b"]
+        DOC["Document AI<br/>ai_parse_document → ai_extract → 4 DQ gates"]
+        CLS["Feedback Classification<br/>ai_classify · classify-once-store (sha256)"]
+        FCST["Demand Forecast<br/>ai_forecast (category) + seasonal-naive (branch)<br/>fingerprint change-guard"]
+    end
+
+    subgraph ORCH["Orchestration & Governance"]
+        JOB["BuyMartis_ETL_Pipeline<br/>nightly job · 9 dependency-orchestrated tasks"]
+        GOV["DQ gates + quarantine after every write<br/>MLflow lineage · governance logging"]
+    end
+
+    subgraph SERVE["Serving & Consumption"]
+        SUP["Supervisor Router<br/>intent + safety gates (72/72 routing eval)"]
+        APP["Staff Copilot — Databricks App<br/>permission-aware · INTERNAL / SHAREABLE"]
+        GENIE["Genie Agent — Sales Analytics + Forecast"]
+        DASH["Lakeview Dashboard"]
+        EP["buymartis-rag serving endpoint"]
+        CHAT["buymartis-rag-chat app"]
+    end
+
+    CSV --> BRZ
+    PDF --> DOC
+    MSG --> CLS
+    POL --> RAG
+    BRZ --> SLV
+    DOC --> GLD
+    CLS --> GLD
+    FCST --> GLD
+    RAG --> EP
+    EP --> CHAT
+    EP --> APP
+    VW --> GENIE
+    VW --> DASH
+    SUP --> APP
+    APP --> GENIE
+    GOV -.-> AI
+    JOB -.-> MED
+    JOB -.-> AI
+```
+
+*(Diagram-as-code: renders on GitHub and at mermaid.live; edit the text above to update it.)*
+
 ---
 
 ## The Business Problem
