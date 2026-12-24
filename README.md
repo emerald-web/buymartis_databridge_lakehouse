@@ -62,6 +62,14 @@ flowchart LR
     GOV -.-> AI
     JOB -.-> MED
     JOB -.-> AI
+
+    classDef plain fill:transparent,stroke:#333333,color:#333333;
+    class CSV,POL,PDF,MSG,BRZ,SLV,GLD,VW,RAG,DOC,CLS,FCST,JOB,GOV,SUP,APP,GENIE,DASH,EP,CHAT plain;
+    style SRC fill:transparent
+    style MED fill:transparent
+    style AI fill:transparent
+    style ORCH fill:transparent
+    style SERVE fill:transparent
 ```
 
 *(Diagram-as-code: renders on GitHub and at mermaid.live; edit the text above to update it.)*
