@@ -7,7 +7,7 @@
 ## Architecture at a Glance
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph SRC["Sources"]
         CSV["Business CSVs<br/>(POS · CRM · Inventory · Payments · Stores)"]
         POL["10 Policy & Business Docs<br/>(Markdown)"]
