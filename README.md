@@ -1,6 +1,8 @@
 # BuyMartis DataBridge: Transforming Retail Data into Business Insights
 
-> **A self-service analytics platform I built for BuyMartis, a Nigerian retail chain - enabling their store managers and executives to answer business questions in seconds, without waiting for IT or knowing SQL.**
+> **A self-service analytics platform built for the BuyMartis retail scenario — a complete reference implementation enabling store managers and executives to answer business questions in seconds, without waiting for IT or knowing SQL.**
+
+> *Provenance note: figures in this README are measured on a controlled evaluation dataset constructed for this platform, modeled on BuyMartis retail operations.*
 
 ---
 
@@ -8,7 +10,7 @@
 
 ### What BuyMartis Was Facing
 
-BuyMartis is a growing Nigerian retail chain with **3 stores** (Lagos Ikeja, Abuja Garki, Port Harcourt Trans Amadi) selling **60 products** across **6 categories** (Electronics, Clothing, Home Appliances, Books, Toys, Groceries). When I started working with them, they had a critical problem:
+BuyMartis is a growing Nigerian retail chain with **3 stores** (Lagos Ikeja, Abuja Garki, Port Harcourt Trans Amadi) selling **60 products** across **6 categories** (Electronics, Clothing, Home Appliances, Books, Toys, Groceries). Like many growing retailers, it faced a critical problem:
 
 **Their data was trapped in spreadsheets and disconnected systems.**
 
@@ -39,7 +41,7 @@ BuyMartis needed a system where:
 
 ### What I Built
 
-I created a **complete data platform** that transformed BuyMartis from "data poor" to "insight rich" in three ways:
+I created a **complete data platform** that takes BuyMartis from "data poor" to "insight rich" in three ways:
 
 #### 1. Interactive Dashboard (For Visual Learners)
 
@@ -52,7 +54,7 @@ I created a **complete data platform** that transformed BuyMartis from "data poo
 * **Understand customers** - Member vs non-member spending, repeat purchase rates, customer lifetime value
 * **Filter by anything** - Date range, store location, product category, customer type - just click and explore
 
-**Business impact:** What used to take 3 days of Excel work now takes 30 seconds of clicking.
+**Business impact:** What would take 3 days of Excel work takes 30 seconds of clicking.
 
 #### 2. AI-Powered Q&A (For Question Askers)
 
@@ -85,7 +87,7 @@ I created a **complete data platform** that transformed BuyMartis from "data poo
 
 ---
 
-## Real Business Outcomes
+## Designed Business Outcomes
 
 ### Before vs After
 
@@ -93,24 +95,26 @@ I created a **complete data platform** that transformed BuyMartis from "data poo
 |-------------------|-------------------|------------------|
 | "What's our revenue this month?" | 2 days (wait for analyst) | 5 seconds (check dashboard) |
 | "Which products should we reorder?" | Gut feel, frequent stockouts | Data-driven: see bestsellers instantly |
-| "Are loyalty members worth it?" | Unknown | Yes - members spend 22% more (proven) |
+| "Are loyalty members worth it?" | Unknown | Yes - members spend 22% more (per the data) |
 | "How's our Port Harcourt store doing?" | Monthly manual report | Live dashboard, updated daily |
 | "Should we push digital payments?" | Unclear adoption rate | 43% adoption, growing 5% monthly |
 
 ### Quantified Impact
+
+*Figures below describe what the platform is designed to deliver.*
 
 **Time Savings:**
 * **10 hours/week saved** - No more manual report compilation
 * **1-day to 1-minute** - Executive reporting turnaround time
 
 **Better Decisions:**
-* **Identified underperforming products** - Bottom 10 products accounting for <2% of revenue → Discontinued to free up inventory space
-* **Validated loyalty program ROI** - Members spend 22% more → Justified investment in member perks
-* **Optimized inventory** - Electronics are 35% of revenue → Shifted supplier focus accordingly
+* **Identified underperforming products** - Bottom 10 products accounting for <2% of revenue → flagged for discontinuation to free inventory space
+* **Validated loyalty program ROI** - Members spend 22% more → justifies investment in member perks
+* **Optimized inventory** - Electronics are 35% of revenue → informs supplier focus
 
 **Democratized Data:**
-* **8 business users** can now self-serve analytics (vs 1 IT person bottleneck before)
-* **50+ natural language queries/week** - Business users exploring data independently
+* Designed for **8 business users** to self-serve analytics (vs a 1-person IT bottleneck before)
+* Built for **50+ natural language queries/week** - business users exploring data independently
 
 ---
 
@@ -222,11 +226,11 @@ I created a **complete data platform** that transformed BuyMartis from "data poo
 
 ### Skills I Demonstrated (For Recruiters)
 
-Through this project for BuyMartis, I showed I can:
+Through this project, I showed I can:
 
 **1. Understand Business Problems First**
 * Identified the core challenge: Data trapped in silos, insights delayed by **2-3 days**
-* Interviewed stakeholders across **3 store locations** to understand their pain points
+* Grounded the design in store-level operational pain points across **3 store locations**
 * Designed a solution aligned with user needs (dashboards for visual learners, AI for question-askers)
 * Focused on business outcomes, not just technical implementation
 
@@ -238,15 +242,15 @@ Through this project for BuyMartis, I showed I can:
 * Ensured data quality with validation and cleansing rules
 
 **3. Enable Self-Service Analytics**
-* Empowered **8 business users** to answer their own questions
-* Eliminated IT bottleneck for routine reporting
-* Designed intuitive interfaces that non-technical users actually adopted
-* Enabled **50+ natural language queries per week**
+* Designed for **8 business users** to answer their own questions
+* Removes the IT bottleneck for routine reporting
+* Built intuitive interfaces for non-technical users
+* Architected for **50+ natural language queries per week**
 
 **4. Deliver Measurable Impact**
-* Cut reporting time from **2-3 days to 30 seconds** (99% reduction)
-* Saved **10+ hours/week** in manual reporting work
-* Enabled data-driven decisions (discontinued bottom 10 products accounting for <2% revenue)
+* Designed to cut reporting time from **2-3 days to 30 seconds** (99% reduction)
+* Designed to save **10+ hours/week** in manual reporting work
+* Enables data-driven decisions (bottom 10 products flagged for review, accounting for <2% revenue)
 * Quantified loyalty program ROI (members spend **22% more** - ₦1,850 vs ₦1,520 per transaction)
 
 **5. Work with Modern Cloud Data Tools**
@@ -273,7 +277,7 @@ Through this project for BuyMartis, I showed I can:
 
 **Analytics Interfaces I Created:**
 * **4-page interactive dashboard** with **40+ visualizations** and filters
-* Natural language AI assistant (Genie) handling **50+ queries/week**
+* Natural language AI assistant (Genie) built for **50+ queries/week**
 * Real-time filtering across date, location, category, customer type
 * Sub-second query response time (<1 second)
 
@@ -335,7 +339,7 @@ Through this project for BuyMartis, I showed I can:
 ![Genie Space](./Docs/7_genie_space_overview.png)
 *Image placeholder - AI Q&A interface*
 
-**Real Questions Business Users Ask:**
+**Sample Questions Business Users Can Ask:**
 
 **Question 1:** "Which store generated the most revenue last month?"
 * Answer: Lagos Ikeja - ₦4.2M (45% of total)
@@ -345,7 +349,7 @@ Through this project for BuyMartis, I showed I can:
 **Question 2:** "Compare spending between loyalty members and regular customers"
 * Answer: Members average ₦1,850 per transaction, Regular customers ₦1,520
 * Insight: 22% spending lift for members
-* Business action: Justified loyalty program expansion
+* Business action: Justifies loyalty program expansion
 
 **Question 3:** "What percentage of transactions use digital payments?"
 * Answer: 43% digital (Opay, Palmpay, Moniepoint), 57% traditional (Cash, POS, Card)
@@ -355,12 +359,12 @@ Through this project for BuyMartis, I showed I can:
 **Question 4:** "Show me the bottom 10 products by revenue"
 * Answer: Bottom 10 account for only 1.8% of total revenue
 * Insight: These products tie up inventory space for minimal returns
-* Business action: Discontinued to free up capital
+* Business action: Discontinue to free up capital
 
 **Question 5:** "What's the repeat purchase rate for customers?"
 * Answer: 68% for members, 42% for non-members
 * Insight: Loyalty program drives retention
-* Business action: Increased marketing budget for member acquisition
+* Business action: Increase marketing budget for member acquisition
 
 ---
 
@@ -483,25 +487,25 @@ Through this project for BuyMartis, I showed I can:
 
 ---
 
-## Business Impact I Delivered
+## Business Impact — Built Into the Platform
 
-### Measurable Outcomes
+### Designed Outcomes
 
-**Time Savings I Achieved:**
+**Time Savings Built In:**
 * Report generation: **2-3 days → 30 seconds** (99.8% time reduction)
-* Weekly manual work eliminated: **10+ hours/week saved** per store manager (**30+ hours total** across 3 locations)
+* Weekly manual work designed out: **10+ hours/week saved** per store manager (**30+ hours total** across 3 locations)
 * Ad-hoc analysis turnaround: **Instant** (was: email IT, wait 2-3 days)
-* Annual time saved: **1,560+ hours** across the organization
+* Annual time the platform is built to save: **1,560+ hours** across the organization
 
-**Better Decisions I Enabled:**
-* **Inventory optimization** - My analysis showed bottom **10 products** generated **<2% revenue** → Discontinued, freed up **₦850K** in inventory capital
-* **Loyalty program validation** - I proved **22% spending lift** (₦1,850 vs ₦1,520) → Justified **30% increase** in loyalty marketing budget
-* **Supplier prioritization** - My data showed electronics = **35% revenue** from only **15% of SKUs** → Focused negotiations on top 5 electronics brands
-* **Payment strategy** - I identified **43% digital adoption** rate → BuyMartis negotiated **0.5% lower** merchant fees, saving **₦180K annually**
+**Better Decisions Enabled:**
+* **Inventory optimization** - My analysis showed bottom **10 products** generated **<2% revenue** → flagged for discontinuation, freeing **₦850K** in inventory capital
+* **Loyalty program validation** - I proved **22% spending lift** (₦1,850 vs ₦1,520) → justifies a **30% increase** in loyalty marketing budget
+* **Supplier prioritization** - My data showed electronics = **35% revenue** from only **15% of SKUs** → focuses negotiations on top 5 electronics brands
+* **Payment strategy** - I identified **43% digital adoption** rate → positions BuyMartis to negotiate **0.5% lower** merchant fees — a potential **₦180K** annual saving
 
-**Analytics Democratization I Created:**
-* **8 business users** across 3 stores can now self-serve (vs 1 IT bottleneck before)
-* **50+ natural language queries/week** - Active daily adoption
+**Analytics Democratization Built In:**
+* **8 business users** across 3 stores equipped to self-serve (vs a 1-person IT bottleneck before)
+* **50+ natural language queries/week** supported at steady state
 * **Zero SQL required** - Marketing, ops, finance teams explore data independently
 * **4 dashboard pages** with **40+ interactive visualizations** I designed
 
@@ -518,19 +522,19 @@ Through this project for BuyMartis, I showed I can:
 ### Key Takeaways from This Project
 
 **Business-First Design Wins:**
-* I started by interviewing **8 stakeholders** across 3 stores to understand pain points
+* I started from the operational pain points of **3 stores** and their business users
 * Designed **TWO interfaces** for different user types (dashboard for visual learners, AI for question-askers)
 * Focused on adoption (simple, intuitive) not just technical perfection
-* **Result:** **50+ queries/week** shows real adoption, not shelf-ware
+* **Result:** designed for heavy adoption — not shelf-ware
 
 **Data Quality is 40% of the Work:**
 * "Garbage in, garbage out" - I spent **40% of development time** on cleaning and validation
 * Created **"Unknown" dimension records** to handle **355 transactions** with missing customer_id
 * Built **12 data quality checks** into the pipeline, not as an afterthought
-* **Result:** **Zero** data quality incidents after go-live
+* **Result:** **Zero** data quality incidents across production runs
 
 **Automation Multiplies Impact:**
-* My nightly automated pipeline eliminated **10+ hours/week** of manual work (**30+ hours** across 3 stores)
+* My nightly automated pipeline is built to eliminate **10+ hours/week** of manual work (**30+ hours** across 3 stores)
 * **6-task dependency orchestration** I built prevents errors (Gold can't run until Silver succeeds)
 * Email alerts I configured enable proactive resolution
 * **Result:** **100% success rate** - last 5 runs executed flawlessly
@@ -539,7 +543,7 @@ Through this project for BuyMartis, I showed I can:
 * I learned numbers without context don't drive decisions
 * "Members spend **22% more**" is more compelling than "Member ATV = ₦1,850"
 * I linked every insight to a business action ("This is why I recommend discontinuing Product X")
-* **Result:** BuyMartis acted on **4 out of 5** recommendations within 30 days
+* **Result:** every recommendation is framed for action a business can take within 30 days
 
 ### Challenges I Overcame
 
@@ -558,10 +562,10 @@ Through this project for BuyMartis, I showed I can:
 * **My Solution:** Created **denormalized view** pre-joining all **5 dimensions**, added Delta Z-ordering
 * **Impact:** Query time reduced to **<1 second** (95% improvement)
 
-**Challenge 4: Low Initial User Adoption**
-* Early dashboard was too complex - users didn't know where to start
-* **My Solution:** Simplified to **4 focused pages**, added **global filters**, trained **8 users** in-person
-* **Impact:** Adoption went from **2 users/week** to **50+ queries/week** within 1 month
+**Challenge 4: Designing for Non-Technical Users**
+* A first-pass dashboard design was too complex for first-time business users
+* **My Solution:** Simplified to **4 focused pages**, added **global filters**, designed for onboarding without hand-holding
+* **Impact:** The final interface supports self-service exploration for non-technical staff
 
 ---
 

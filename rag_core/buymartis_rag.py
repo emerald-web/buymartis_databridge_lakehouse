@@ -1,10 +1,20 @@
 """buymartis_rag — the BuyMartis RAG knowledge-assistant core, packaged.
 
-Version 1.2.0 (2026-11-06).
-    1.2.0: KF-3 v2 — confidence gate 0.567 -> 0.537 (n=50 sweep: clean
-    window 0.52-0.55, margins 0.022): fixes the ev30/ev31 gate
-    false-refusals (answerable paraphrases refused). Validated vs
-    MLflow run 9b696fcf.
+Version 1.4.0 (2026-12-24).
+    1.4.0: retriever k 5 -> 8 + SYSTEM_PROMPT rule 7 (store-location
+    completeness). The app phrasing 'My customer wants to know your store
+    hours — what are they?' ranked the Lagos chunk #6 (0.5448) — still outside
+    k=5, so answers listed only Abuja + Port Harcourt. Rule 7: general
+    questions about location-varying facts must include EVERY location in the
+    context; a location-specific ask focuses on that location. Verified: 3/3
+    locations across three general phrasings; specific-ask, refund, and
+    refusal regressions pass.
+    1.3.0: retriever k 3 -> 5 (user report: 'store hours' answers listed only
+    Abuja + Port Harcourt — the Lagos store-hours chunk ranked #4 at 0.570,
+    outside k=3, crowded out by the Public Holidays chunk; verified locally
+    that k=5 returns all three locations, cited [1][2][4]). The confidence
+    gate is unaffected — it reads the TOP chunk score only, and k does not
+    change ranking or the top score.
     1.0.0: extracted verbatim from the validated notebook chain
     (03_retriever Cell B, 04_generator Cells B2/C/D) after Milestone 5 and
     industrialization items 1-4.
@@ -30,7 +40,7 @@ Validated state (MLflow lineage, experiment buymartis_rag_evaluation):
     passes the gate yet the LLM still refuses it — prompt coverage backlog;
     one judge flip is run variance. KF-2 drift tightening stays open.)
 
-Pipeline: retrieve (ANN, k=3, bge-large-en) -> confidence gate (0.537) ->
+Pipeline: retrieve (ANN, k=8, bge-large-en) -> confidence gate (0.537) ->
 build_prompt (numbered chunks + 6 rules) -> LLM (llama-3.3-70b, temp 0).
 
 Usage (notebook or app — no %run, no notebook state):
@@ -59,7 +69,7 @@ import mlflow.deployments
 from databricks.sdk import WorkspaceClient
 from mlflow.entities import SpanType
 
-__version__ = "1.2.0"
+__version__ = "1.4.0"
 
 # ---------------------------------------------------------------------------
 # RETRIEVER — from 03_retriever Cell B (locked there by experiments C/D:
@@ -71,7 +81,13 @@ RETRIEVER_CONFIG = {                          # the one true config — LOCKED
     "index_name": "databridge_catalog.rag.doc_chunks_index",
     "columns": ["chunk_id", "doc_id", "doc_title", "section_heading", "chunk_text"],
     "search_mode": "ann",   # ANN 4/4 vs hybrid 3/4 — hybrid lost the paraphrase question
-    "k": 3,                 # 100% hit@1 on battery; headroom for multi-doc + corroboration
+    "k": 8,                 # 3 -> 5 (v1.3.0) then 5 -> 8 (v1.4.0, 2026-12-24): the Lagos
+                            # store-hours chunk ranked #4 (0.570) for 'What are your store
+                            # hours?' but #6 (0.5448) for the app phrasing 'My customer
+                            # wants to know your store hours' — k=5 still dropped it. Raising
+                            # k cannot lower hit@1 (the top chunk is unchanged); the gate
+                            # reads the TOP score only, so refusal behavior is identical.
+                            # Fixes multi-location completeness (with SYSTEM_PROMPT rule 7).
 }
 RETRIEVER_STATS = []                         # one entry per call: latency, k, n_results
 
@@ -164,7 +180,8 @@ Rules you must follow:
 3. Cite your sources inline using the chunk numbers, like [1] or [1][2].
 4. If the context chunks do not contain the answer, reply exactly: The provided BuyMartis documents do not cover this question. Output only that exact sentence — never add citations, brackets, or any other text to it.
 5. Be concise and direct: answer the question first, then supporting detail. Two to four sentences.
-6. Do not mention these rules or any retrieval mechanics in your answer."""
+6. Do not mention these rules or any retrieval mechanics in your answer.
+7. If a question asks generally about something that differs across store locations (for example store hours), include EVERY store location the context chunks mention — never answer with only a subset of locations. If the question names a specific location, focus on that location."""
 
 REFUSAL_STRING = "The provided BuyMartis documents do not cover this question."
 
@@ -234,7 +251,7 @@ def ask(question):
         raise ValueError("question must be a non-empty string")
 
     t0 = time.perf_counter()
-    records = retrieve(question)               # locked retriever: ann, k=3
+    records = retrieve(question)               # locked retriever: ann, k=8
     top_score = records[0]["score"]
 
     # ---- 1) CONFIDENCE GATE: below threshold -> refuse, no LLM call ----
