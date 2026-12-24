@@ -72,7 +72,6 @@ flowchart LR
     style SERVE fill:transparent
 ```
 
-*(Diagram-as-code: renders on GitHub and at mermaid.live; edit the text above to update it.)*
 
 ---
 
